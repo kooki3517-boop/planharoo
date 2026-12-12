@@ -350,18 +350,19 @@ function routineClock(k,d,r){
  const s=[0,1,2].includes(d.shift)?d.shift:0,w=[450,525,555][s],leave=[525,615,645][s],home=[1155,1245,1275][s],bed=w+960;
  const fmt=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
  const esc=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
- const classify=t=>/명상|영양제|필사/.test(t)?0:/독서|건강식/.test(t)?1:/비타민|운동|공부/.test(t)?2:/가계부|감사|시간\s*자기|수면/.test(t)?3:4;
+ const classify=t=>/명상|영양제|필사/.test(t)?0:/건강식/.test(t)?1:/독서|비타민|운동|공부/.test(t)?2:/가계부|감사|시간\s*자기|수면/.test(t)?3:4;
  const short=t=>/명상/.test(t)?"명상 10분":/영양제/.test(t)?"영양제":/필사/.test(t)?"필사":/독서/.test(t)?"독서":/건강식/.test(t)?"건강식 한 끼":/비타민/.test(t)?"비타민":/운동/.test(t)?"운동 30분":/공부/.test(t)?"공부 30분":/가계부/.test(t)?"가계부":/감사/.test(t)?"감사일기":/시간\s*자기|수면/.test(t)?"수면 8시간":t;
  const groups=[[],[],[],[],[]];r.forEach(x=>groups[classify(x.t)].push(x));
  let a=w,e=home;
  const item=(t,label,x)=>({t,label,done:x&&d.routineDone[x.id]});
  const morning=groups[0].map(x=>{let v=item(a,short(x.t),x);a+=/영양제/.test(x.t)?5:10;return v});
  morning.push(item(a,"출근 준비"),item(leave,"출발"));
- const work=groups[1].map(x=>item(/독서/.test(x.t)?leave:null,short(x.t),x));
+ const work=groups[1].map(x=>item(null,short(x.t),x));
  work.push(item(leave+45,"근무 시작"),item(home-45,"퇴근"),item(home,"귀가"));
  work.sort((a,b)=>(a.t??leave+46)-(b.t??leave+46));
  const evening=[];if(!groups[2].some(x=>/비타민/.test(x.t))){evening.push(item(e,"식사·휴식"));e+=45}
- groups[2].forEach(x=>{if(/비타민/.test(x.t)){evening.push(item(e,"식사·비타민",x));e+=45}else if(/운동/.test(x.t)){evening.push(item(e,short(x.t),x),item(e+30,"샤워"));e+=50}else{evening.push(item(e,short(x.t),x));e+=30}});
+ groups[2].filter(x=>!/독서/.test(x.t)).forEach(x=>{if(/비타민/.test(x.t)){evening.push(item(e,"식사·비타민",x));e+=45}else if(/운동/.test(x.t)){evening.push(item(e,short(x.t),x),item(e+30,"샤워"));e+=50}else{evening.push(item(e,short(x.t),x));e+=30}});
+ groups[2].filter(x=>/독서/.test(x.t)).forEach(x=>{evening.push(item(e,"독서 10분",x));e+=10});
  evening.push(item(e,"자유시간"));
  const night=groups[3].filter(x=>!/시간\s*자기|수면/.test(x.t)).map(x=>item(bed-40,short(x.t),x));
  night.push(item(bed-30,"취침 준비"),item(bed,"취침"));
