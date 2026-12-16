@@ -380,7 +380,7 @@ function renderDetail(k){const previousScreen=main.querySelector(".screen[data-p
 function renderPriority(k){
  guardEditScreen("priority");
  const d=dayData(k), screenOld=main.querySelector("[data-priority-day]"), scroll=screenOld?.dataset.priorityDay===k?screenOld.scrollTop:0;
- const labels=["미분류","중요하고 급한 일","중요하지만 급하지 않은 일","중요하지 않지만 급한 일","중요하지도 급하지도 않은 일"], hints=["끌어서 분류하기","즉시 처리","계획하고 실행","위임하거나 간소화","줄이거나 생략"], colors=["#f7f3ed","#efdbd8","#dee8d9","#efe5d2","#e6e0ec"];
+ const labels=["미분류","중요하고 급한 일","중요하지만 급하지 않은 일","중요하지 않지만 급한 일","중요하지도 급하지도 않은 일"], hints=["끌어서 분류하기","즉시 처리","계획하고 실행","위임하거나 간소화","줄이거나 생략"], colors=["#f7f3ed","#ecdedb","#dfe6db","#ebe4d6","#e6e2ea"];
  const items=[...activeR().map(x=>({routine:true,id:x.id,t:x.t,done:!!d.routineDone[x.id],q:d.routinePriority?.[x.id]||0})),...d.tasks.map((x,i)=>({routine:false,id:i,t:x.t,done:!!x.done,q:x.priorityDate===k?x.priority||0:0}))];
  main.innerHTML='<div class="screen"><button class="back" id="priorityBack">← 날짜 계획으로 돌아가기</button><h2 style="font-size:19px">'+k+' · 우선순위</h2><div class="sub">할 일 카드를 꾹 눌러 원하는 칸에 끌어다 놓으세요.</div><div class="priorityGrid" id="priorityGrid"></div><div class="priorityPool" id="priorityPool"></div><div class="sub" id="priorityStatus" aria-live="polite"></div></div>';
  const screen=main.querySelector(".screen");screen.dataset.priorityDay=k;
