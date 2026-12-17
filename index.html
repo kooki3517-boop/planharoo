@@ -45,11 +45,15 @@ input[type=text],input[type=date]{width:100%;border:1px solid var(--line);backgr
 
 .authGate{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
 .authBox{width:100%;max-width:420px;text-align:center}.authBox h2{font-size:27px;margin:0 0 8px;letter-spacing:-1px}.authBox .sub{margin-bottom:28px}.namePick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.namePick button{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 8px;font-size:17px}.namePick button.on{border-color:#cdb2b7;background:var(--pink2);font-weight:700}.authForm{display:none;margin-top:14px}.authForm.show{display:block}.authForm input{width:100%;border:1px solid var(--line);background:white;border-radius:12px;padding:13px;font-size:16px;outline:none}.authSubmit{width:100%;margin-top:9px;border:1px solid #dec8cc;background:var(--pink2);border-radius:12px;padding:13px;font-weight:700}.authMsg{min-height:18px;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}.logoutBtn{border:0;background:none;color:#aaa19c;font-size:11px;padding:3px 5px;opacity:.55}
+#ts .txt{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.repeatInfo{display:block;font-size:10px;color:var(--muted);margin-top:4px;text-decoration:none}
+.repeatField{display:block;margin-top:12px;font-size:12px;color:var(--muted)}.repeatField input{display:block;margin-top:5px}
+#repeatTask{font-size:14px;overflow-wrap:anywhere}#repeatCount{margin-top:12px}
 </style><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <meta name="theme-color" content="#f7f3ef"><style>.routineClock .clockShifts{display:flex;gap:4px;margin:10px 0 2px}.routineClock .clockShifts button{flex:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 2px;font-size:12px}.routineClock .clockShifts button.selected{background:var(--pink);font-weight:bold}.clockLegend{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;font-size:10px;color:var(--muted)}.clockLegend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px}</style></head>
-<body><div class="authGate" id="authGate"><div class="authBox"><h2>오늘은 이렇게,</h2><div class="sub">자기 이름을 선택해 주세요.</div><div class="namePick"><button data-person="hyena">전혜나</button><button data-person="jiyong">오지용</button></div><div class="authForm" id="authForm"><input id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="authSubmit" id="authSubmit">들어가기</button><div class="authMsg" id="authMsg"></div></div></div></div><div class="app"><header><div><h1 id="appTitle" class="homeQuote">“나는 계획이 다 있구나.”</h1><div class="sub" id="monthLabel"></div></div><div style="display:flex;align-items:center"><button class="icon" id="statsBtn" aria-label="월간 통계">▥</button><button class="icon" id="gear">⚙</button></div></header><main id="main"></main><nav><button id="todayTab" class="on">오늘 계획</button></nav></div><div class="overlay" id="success"><div class="success">SUCCESS!</div></div><div class="inputModal" id="inputModal"><div class="inputSheet"><h3 id="inputTitle">할 일 추가</h3><input id="inputField" type="text" autocomplete="off"><div class="inputActions"><button id="inputCancel">취소</button><button class="primary" id="inputOk">확인</button></div></div></div><div class="inputModal" id="dateModal"><div class="inputSheet"><h3 id="dateTitle">날짜 선택</h3><input id="dateField" type="date"><div class="inputActions"><button id="dateCancel">취소</button><button class="primary" id="dateOk">확인</button></div></div></div><div class="flash" id="flash"><img id="flashImg"></div>
+<body><div class="authGate" id="authGate"><div class="authBox"><h2>오늘은 이렇게,</h2><div class="sub">자기 이름을 선택해 주세요.</div><div class="namePick"><button data-person="hyena">전혜나</button><button data-person="jiyong">오지용</button></div><div class="authForm" id="authForm"><input id="authPassword" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="authSubmit" id="authSubmit">들어가기</button><div class="authMsg" id="authMsg"></div></div></div></div><div class="app"><header><div><h1 id="appTitle" class="homeQuote">“나는 계획이 다 있구나.”</h1><div class="sub" id="monthLabel"></div></div><div style="display:flex;align-items:center"><button class="icon" id="statsBtn" aria-label="월간 통계">▥</button><button class="icon" id="gear">⚙</button></div></header><main id="main"></main><nav><button id="todayTab" class="on">오늘 계획</button></nav></div><div class="overlay" id="success"><div class="success">SUCCESS!</div></div><div class="inputModal" id="inputModal"><div class="inputSheet"><h3 id="inputTitle">할 일 추가</h3><input id="inputField" type="text" autocomplete="off"><div class="inputActions"><button id="inputCancel">취소</button><button class="primary" id="inputOk">확인</button></div></div></div><div class="inputModal" id="dateModal"><div class="inputSheet"><h3 id="dateTitle">날짜 선택</h3><input id="dateField" type="date"><div class="inputActions"><button id="dateCancel">취소</button><button class="primary" id="dateOk">확인</button></div></div></div><div class="inputModal" id="repeatModal"><div class="inputSheet" role="dialog" aria-modal="true" aria-labelledby="repeatTitle"><h3 id="repeatTitle">기간 반복 설정</h3><div id="repeatTask"></div><label class="repeatField">시작일<input id="repeatStart" type="date"></label><label class="repeatField">종료일<input id="repeatEnd" type="date"></label><div class="sub" id="repeatCount" aria-live="polite"></div><div class="sub" id="repeatNote" style="margin-top:5px"></div><div class="inputActions"><button id="repeatCancel">취소</button><button class="primary" id="repeatOk">확인</button></div></div></div><div class="flash" id="flash"><img id="flashImg"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://owliextjtdyjumswcdtw.supabase.co";
@@ -76,36 +80,32 @@ function save(){
  saveTimer=setTimeout(flushSave,180);
 }
 let saveInFlight=null;
-async function flushSave(){
- if(!currentUser)return false;
+async function flushSave(internal=false){
+ if(!currentUser||(!internal&&(modalBusy||rolloverBusy)))return false;
  clearTimeout(saveTimer);
  clearTimeout(saveRetryTimer);
- if(saveInFlight){
-  await saveInFlight;
-  if(!readPending())return true;
-  // Wait for the current request before sending the newest snapshot.
- }
+ if(saveInFlight)return saveInFlight;
  const userId=currentUser.id;
- const revision=saveRevision;
- const snapshot=JSON.parse(JSON.stringify(data));
- saveInFlight=(async()=>{
-  try{
-   const {error}=await sb.from("plans").upsert({user_id:userId,plan_date:"1970-01-01",data:snapshot},{onConflict:"user_id,plan_date"});
-   if(error)throw error;
-   if(currentUser?.id===userId&&revision===saveRevision){clearPending();saveFailureShown=false}
-   return true;
-  }catch(error){
-   console.error("저장 실패:",error);
-   if(!saveFailureShown){saveFailureShown=true;alert("서버 저장에 실패했습니다. 변경 내용은 이 기기에 임시 보관하고 자동으로 다시 저장합니다.")}
-   return false;
+ const operation=(async()=>{
+  while(currentUser?.id===userId){
+   const revision=saveRevision;
+   const snapshot=JSON.parse(JSON.stringify(data));
+   try{
+    const {error}=await sb.from("plans").upsert({user_id:userId,plan_date:"1970-01-01",data:snapshot},{onConflict:"user_id,plan_date"});
+    if(error)throw error;
+    if(currentUser?.id!==userId)return false;
+    if(revision===saveRevision){clearPending();saveFailureShown=false;return true}
+   }catch(error){
+    console.error("저장 실패:",error);
+    if(!saveFailureShown){saveFailureShown=true;alert("서버 저장에 실패했습니다. 변경 내용은 이 기기에 임시 보관하고 자동으로 다시 저장합니다.")}
+    saveRetryTimer=setTimeout(()=>{if(readPending())flushSave()},3000);
+    return false;
+   }
   }
+  return false;
  })();
- const ok=await saveInFlight;
- saveInFlight=null;
- if(currentUser?.id!==userId)return false;
- if(!ok){saveRetryTimer=setTimeout(()=>{if(readPending())flushSave()},3000);return false}
- if(revision!==saveRevision)return flushSave();
- return true;
+ saveInFlight=operation;
+ try{return await operation}finally{if(saveInFlight===operation)saveInFlight=null}
 }
 async function saveAndReturn(button){
  if(button.disabled)return;
@@ -141,7 +141,10 @@ window.addEventListener("popstate",async()=>{
  // The browser has already stepped back. Restore an in-app history entry
  // immediately so a failed save cannot close the web shortcut.
  history.pushState({planEditGuard:true},"",location.href);
- if(backSaving)return;
+ if(backSaving||modalBusy||rolloverBusy)return;
+ if($("#repeatModal").classList.contains("show")){$("#repeatCancel").click();return}
+ if($("#inputModal").classList.contains("show")){$("#inputCancel").click();return}
+ if($("#dateModal").classList.contains("show")){$("#dateCancel").click();return}
  backSaving=true;
  try{
   const ok=await flushSave();
@@ -158,7 +161,7 @@ function enableDaySwipe(k){
   tracking=true;startX=e.touches[0].clientX;startY=e.touches[0].clientY;
  },{passive:true});
  screen.addEventListener("touchend",async e=>{
-  if(!tracking||swipeAnimating||!e.changedTouches.length)return;
+  if(!tracking||swipeAnimating||modalBusy||rolloverBusy||document.querySelector(".inputModal.show")||!e.changedTouches.length)return;
   tracking=false;
   const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
   if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.5)return;
@@ -203,6 +206,71 @@ function enableDaySwipe(k){
 // Today's plan is created automatically while the site is running or when reopened.
 // Only one date owns each unfinished non-routine task; completed tasks stay put.
 let rolloverBusy=false, lastRolloverDate="";
+const repeatDayMs=86400000;
+function repeatDateNumber(date){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date||""))return NaN;
+ const ms=Date.parse(date+"T00:00:00Z");
+ return Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===date?ms:NaN;
+}
+function repeatDays(start,end){return (repeatDateNumber(end)-repeatDateNumber(start))/repeatDayMs+1}
+function repeatRangeValid(start,end){const n=repeatDays(start,end);return Number.isInteger(n)&&n>=1&&n<=3660}
+function repeatDates(rule,today,days){
+ const dates=new Set(Object.keys(days).filter(d=>d>=rule.start&&d<=rule.end));
+ const end=repeatDateNumber(rule.end<today?rule.end:today);
+ for(let ms=repeatDateNumber(rule.start);ms<=end;ms+=repeatDayMs)dates.add(new Date(ms).toISOString().slice(0,10));
+ return [...dates].sort();
+}
+function applyPeriodRepeats(snapshot,today){
+ let changed=false;
+ for(const [id,rule] of Object.entries(snapshot.periodRepeats||{})){
+  if(!repeatRangeValid(rule.start,rule.end))continue;
+  rule.generated ||= {};
+  for(const date of repeatDates(rule,today,snapshot.days)){
+   if(rule.generated[date])continue;
+   const day=snapshot.days[date] ||= {routineDone:{},tasks:[]};
+   day.tasks ||= [];
+   if(!day.tasks.some(t=>t.repeatId===id)){
+    day.tasks.push({t:rule.t,done:false,carry:false,repeatId:id});
+    snapshot.recent[date]=Date.now();
+   }
+   rule.generated[date]=true;
+   changed=true;
+  }
+ }
+ return changed;
+}
+function setPeriodRepeat(next,k,i,start,end,today,id){
+ if(!repeatRangeValid(start,end))return false;
+ const task=next.days[k]?.tasks?.[i];
+ if(!task)return false;
+ next.periodRepeats ||= {};
+ const existing=task.repeatId&&next.periodRepeats[task.repeatId];
+ const repeatId=existing?task.repeatId:id;
+ if(existing){
+  // Never erase past days or completed history when changing the period.
+  for(const [date,day] of Object.entries(next.days)){
+   if(date<today||(date>=start&&date<=end))continue;
+   const before=day.tasks.length;
+   day.tasks=day.tasks.filter(t=>t.repeatId!==repeatId||t.done);
+   if(day.tasks.length!==before){
+    if(!day.tasks.some(t=>t.repeatId===repeatId))delete existing.generated[date];
+    next.recent[date]=Date.now();
+   }
+  }
+  existing.start=start;existing.end=end;
+ }else{
+  const rule={start,end,t:task.t,generated:{}};
+  next.periodRepeats[repeatId]=rule;
+  if(k>=start&&k<=end){
+   task.repeatId=repeatId;task.carry=false;rule.generated[k]=true;
+  }else if(!task.done){
+   next.days[k].tasks.splice(i,1);
+  }
+  next.recent[k]=Date.now();
+ }
+ applyPeriodRepeats(next,today);
+ return true;
+}
 function applyDailyRollover(snapshot,today){
  let changed=false;
  if(!snapshot.days[today]){
@@ -218,25 +286,26 @@ function applyDailyRollover(snapshot,today){
   if(!Array.isArray(source.tasks))continue;
   const remaining=[];
   for(const task of source.tasks){
-   if(task&&!task.done){
+   if(task&&!task.done&&!task.repeatId){
     destination.tasks.push({...task,carry:true});
     changed=true;
    }else remaining.push(task);
   }
   if(remaining.length!==source.tasks.length)source.tasks=remaining;
  }
- return changed;
+ return applyPeriodRepeats(snapshot,today)||changed;
 }
 async function ensureTodayPlan(){
- if(!currentUser||rolloverBusy||modalBusy)return;
+ if(!currentUser||rolloverBusy||modalBusy||backSaving||swipeAnimating||document.querySelector(".inputModal.show"))return;
  const today=key(new Date());
- const needsToday=!data.days[today];
- const needsMove=Object.entries(data.days).some(([date,day])=>date<today&&day.tasks?.some(task=>task&&!task.done));
- if(!needsToday&&!needsMove){lastRolloverDate=today;return}
+ const initial=JSON.parse(JSON.stringify(data));
+ if(!applyDailyRollover(initial,today)){lastRolloverDate=today;return}
  rolloverBusy=true;
+ const app=$(".app");
+ app.inert=true;
  try{
-  // Wait for existing unsaved changes before writing a new whole-document snapshot.
-  if(readPending()&&!(await flushSave()))return;
+  // Do not let a pending write or an interaction overwrite the new occurrences.
+  if((readPending()||saveInFlight)&&!(await flushSave(true)))return;
   const snapshot=JSON.parse(JSON.stringify(data));
   if(!applyDailyRollover(snapshot,today))return;
   const userId=currentUser.id;
@@ -250,15 +319,17 @@ async function ensureTodayPlan(){
   clearPending();
   saveFailureShown=false;
   lastRolloverDate=today;
-  // Refresh only the home page. Do not interrupt an open date editor.
-  if(!editScreen)renderHome();
+  const openDate=main.querySelector(".screen[data-plan-day]")?.dataset.planDay;
+  if(openDate)renderDetail(openDate);
+  else if(editScreen==="manage")renderManage();
+  else if(main.querySelector(".home"))renderHome();
  }catch(error){
   console.error("오늘 날짜 자동 생성 및 이어가기 저장 실패:",error);
   if(!saveFailureShown){
    saveFailureShown=true;
    alert("오늘 계획을 서버에 저장하지 못했습니다. 연결을 확인한 후 다시 시도해 주세요.");
   }
- }finally{rolloverBusy=false}
+ }finally{rolloverBusy=false;app.inert=false}
 }
 function startDailyRollover(){
  ensureTodayPlan();
@@ -294,11 +365,12 @@ let modalBusy=false;
 async function commitModalChange(mutator, button){
  if(modalBusy||rolloverBusy)return false;
  modalBusy=true;
+ const app=$(".app");app.inert=true;
  const oldText=button.textContent;
  button.disabled=true;button.textContent="저장 중...";
  try{
   // Complete earlier queued writes before applying this new edit.
-  if(readPending() && !(await flushSave()))throw new Error("pending save failed");
+  if((readPending()||saveInFlight) && !(await flushSave(true)))throw new Error("pending save failed");
   const next=JSON.parse(JSON.stringify(data));
   if(mutator(next)===false)return false;
   const userId=currentUser?.id;
@@ -310,7 +382,7 @@ async function commitModalChange(mutator, button){
   clearPending();saveFailureShown=false;
   return true;
  }catch(err){console.error("팝업 저장 실패:",err);alert("저장하지 못했습니다. 인터넷 연결을 확인한 후 다시 눌러 주세요.");return false}
- finally{modalBusy=false;button.disabled=false;button.textContent=oldText}
+ finally{modalBusy=false;app.inert=false;button.disabled=false;button.textContent=oldText}
 }
 let askResolve=null, inputCommit=null;
 function askInput(title,value="",commit=null){return new Promise(resolve=>{askResolve=resolve;inputCommit=commit;$("#inputTitle").textContent=title;$("#inputField").value=value;$("#inputModal").classList.add("show");setTimeout(()=>$("#inputField").focus(),50)})}
@@ -326,6 +398,56 @@ $("#dateOk").onclick=async()=>{if(modalBusy)return;let v=$("#dateField").value;
  if(dateCommit&&v){const ok=await commitModalChange(next=>dateCommit(next,v),$("#dateOk"));if(!ok)return}
  $("#dateModal").classList.remove("show");if(dateResolve){dateResolve(v);dateResolve=null}dateCommit=null};
 
+let repeatTarget=null;
+function updateRepeatCount(){
+ const start=$("#repeatStart").value,end=$("#repeatEnd").value,n=repeatDays(start,end);
+ $("#repeatEnd").min=start;
+ $("#repeatCount").textContent=repeatRangeValid(start,end)?n+"일 동안 매일 반복":(n>3660?"반복 기간은 최대 3,660일입니다.":"시작일과 종료일을 확인해 주세요.");
+ $("#repeatOk").disabled=!repeatRangeValid(start,end)||modalBusy;
+}
+function openRepeat(k,i){
+ if(modalBusy||rolloverBusy||swipeAnimating||document.querySelector(".inputModal.show"))return;
+ const task=data.days[k]?.tasks?.[i];if(!task)return;
+ const rule=data.periodRepeats?.[task.repeatId];
+ repeatTarget={k,i};
+ $("#repeatTask").textContent=task.t;
+ $("#repeatStart").value=rule?.start||k;
+ $("#repeatEnd").value=rule?.end||k;
+ $("#repeatNote").textContent=rule?"지난 날짜와 완료한 기록은 유지돼요.":"날짜마다 따로 체크하며, 종료일 이후에는 이어지지 않아요.";
+ $("#repeatModal").classList.add("show");updateRepeatCount();
+}
+$("#repeatStart").onchange=()=>{if($("#repeatEnd").value<$("#repeatStart").value)$("#repeatEnd").value=$("#repeatStart").value;updateRepeatCount()};
+$("#repeatEnd").onchange=updateRepeatCount;
+$("#repeatCancel").onclick=()=>{if(modalBusy)return;repeatTarget=null;$("#repeatModal").classList.remove("show");};
+$("#repeatOk").onclick=async()=>{
+ if(modalBusy||!repeatTarget)return;
+ const {k,i}=repeatTarget,start=$("#repeatStart").value,end=$("#repeatEnd").value;
+ if(!repeatRangeValid(start,end))return;
+ const id="period-"+(globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2));
+ $("#repeatStart").disabled=$("#repeatEnd").disabled=true;
+ const ok=await commitModalChange(next=>setPeriodRepeat(next,k,i,start,end,key(new Date()),id),$("#repeatOk"));
+ $("#repeatStart").disabled=$("#repeatEnd").disabled=false;
+ if(!ok){updateRepeatCount();return}
+ repeatTarget=null;$("#repeatModal").classList.remove("show");tone();renderDetail(k);
+};
+function bindRepeatPress(el,k,i){
+ let timer=null,x=0,y=0,pointer=null;
+ const clear=()=>{clearTimeout(timer);timer=null;pointer=null};
+ el.addEventListener("pointerdown",e=>{
+  if(!e.isPrimary||e.button!==0)return;clear();x=e.clientX;y=e.clientY;pointer=e.pointerId;
+  timer=setTimeout(()=>{clear();openRepeat(k,i)},550);
+ });
+ el.addEventListener("pointermove",e=>{if(e.pointerId===pointer&&Math.hypot(e.clientX-x,e.clientY-y)>10)clear()});
+ for(const type of ["pointerup","pointercancel","pointerleave","lostpointercapture"])el.addEventListener(type,clear);
+ el.addEventListener("contextmenu",e=>e.preventDefault());
+ el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openRepeat(k,i)}});
+}
+function repeatMarkup(task){
+ const rule=data.periodRepeats?.[task.repeatId];
+ if(!rule)return "";
+ return '<span class="repeatInfo">기간 반복 · '+rule.start.slice(5).replace("-",".")+'–'+rule.end.slice(5).replace("-",".")+'</span>';
+}
+function escapeTaskText(t){return String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 let center=new Date();center.setHours(12,0,0,0);
 function renderHome(){editScreen=null;if(history.state?.planEditGuard)history.replaceState({planHome:true},"",location.href);$("#appTitle").className="homeQuote";$("#appTitle").textContent="“나는 계획이 다 있구나.”";
 main.innerHTML='<div class="home"><div class="dateRow"><span class="sub">최근 계획</span><button class="icon" id="cal">▣</button></div><div class="cards" id="cards"></div></div>';
@@ -342,7 +464,7 @@ for(let {d,k} of list){
  card.innerHTML=`<div><div class=dow>${d.getMonth()+1}.${d.getDate()} · ${["일","월","화","수","목","금","토"][d.getDay()]}</div><div class=ratio>${done}<span class=sub> / ${total}</span></div><div class=bar><i style="width:${pct}%"></i></div><div class=mini>${preview.map(x=>`<div>${x}</div>`).join("")}</div></div>`;
  card.onclick=()=>{touchDay(k);renderDetail(k)};box.append(card)
 }
-$("#cal").onclick=async()=>{let v=await askDate("새 계획 날짜 선택",key(today),(next,v)=>{if(!next.days[v])next.days[v]={routineDone:{},tasks:[]};next.recent[v]=Date.now();if(v===key(new Date()))applyDailyRollover(next,v)});if(v){renderHome()}};
+$("#cal").onclick=async()=>{let v=await askDate("새 계획 날짜 선택",key(today),(next,v)=>{if(!next.days[v])next.days[v]={routineDone:{},tasks:[]};next.recent[v]=Date.now();if(v===key(new Date()))applyDailyRollover(next,v);else applyPeriodRepeats(next,key(new Date()))});if(v){renderHome()}};
 setMonth()}
 
 const clockFold={};
@@ -376,7 +498,7 @@ function routineClock(k,d,r){
  return '<div class="section routineClock"><div class="sectitle"><span>오늘의 시간표</span><button id="clockFold" class="smallbtn" aria-label="시간표 접기 또는 펼치기">'+(clockFold[k]?"⌄":"⌃")+'</button></div><div '+(clockFold[k]?'hidden':'')+'><div class="clockShifts">'+["오픈조","평일 마감","휴일 마감","휴무"].map((label,i)=>'<button data-shift="'+i+'" class="'+(i===s?"selected":"")+'">'+label+'</button>').join("")+'</div><svg viewBox="0 0 360 360" width="100%" text-anchor="middle" fill="#494440" role="img" aria-label="근무조별 루틴 시간표">'+ring+'<path d="M180 32 V328 M32 180 H328" stroke="#494440" opacity=".12"/>'+panels+'<rect x="104" y="155" width="152" height="50" rx="25" fill="#77849D"/><text x="180" y="174" font-size="10" fill="white">기상 → 취침</text><text x="180" y="191" font-size="17" font-weight="bold" fill="white">'+fmt(w)+' — '+fmt(bed)+'</text></svg><div class="clockLegend">'+["아침","근무","저녁","취침 준비","수면"].map((t,i)=>'<span><i style="background:'+colors[i]+'"></i>'+t+'</span>').join("")+'</div>'+ (groups[4].length?'<div class="sub" style="margin-top:8px">시간 미지정 · '+groups[4].map(x=>'<span style="'+(d.routineDone[x.id]?'text-decoration:line-through':'')+'">'+esc(x.t)+'</span>').join(" · ")+'</div>':'')+'</div></div>';
 }
 
-function renderDetail(k){const previousScreen=main.querySelector(".screen[data-plan-day]");const previousScroll=previousScreen?.dataset.planDay===k?previousScreen.scrollTop:0;guardEditScreen("day");$("#appTitle").className="";$("#appTitle").textContent="오늘은 이렇게,";let d=dayData(k),r=activeR(),[done,total]=counts(k);main.innerHTML=`<div class=screen><button class=back id=back>← 저장하고 돌아가기</button><div class=dateRow style="padding:4px 0 8px"><b>${k}</b><div class=dateTools><span class=progress>${done}/${total} 완료</span><button class=dateDelete id=editDate aria-label="날짜 수정" title="날짜 수정">✎</button><button class=dateDelete id=deleteDay aria-label="이 날짜 기록 전체 삭제" title="이 날짜 기록 전체 삭제">⌫</button></div></div>${routineClock(k,d,r)}<div class=section><div class=sectitle><span>고정 루틴</span><span class=progress>${r.filter(x=>d.routineDone[x.id]).length}/${r.length}</span></div><div id=rs></div></div><div class=section><div class=sectitle><span>오늘만 할 일</span><span class=progress>${d.tasks.filter(x=>x.done).length}/${d.tasks.length}</span></div><div id=ts></div><button class=add id=add>+ 할 일 추가</button></div></div>`;if($("#clockFold"))$("#clockFold").onclick=()=>{clockFold[k]=!clockFold[k];renderDetail(k)};main.querySelectorAll("[data-shift]").forEach(el=>el.onclick=async()=>{if(modalBusy||rolloverBusy)return;const buttons=main.querySelectorAll("[data-shift]");buttons.forEach(b=>b.disabled=true);d.shift=Number(el.dataset.shift);save();try{if(await flushSave()){if(main.querySelector(".screen")?.dataset.planDay===k)renderDetail(k)}}finally{buttons.forEach(b=>b.disabled=false)}});$("#back").onclick=()=>saveAndReturn($("#back"));r.forEach(x=>{$("#rs").insertAdjacentHTML("beforeend",`<label class="task ${d.routineDone[x.id]?"done":""}"><input type=checkbox data-r="${x.id}" ${d.routineDone[x.id]?"checked":""}><span class=txt>${x.t}</span></label>`)});d.tasks.forEach((x,i)=>{$("#ts").insertAdjacentHTML("beforeend",`<div class="task ${x.done?"done":""}"><input type=checkbox data-t="${i}" ${x.done?"checked":""}><span class=txt>${x.t}</span><button class=smallbtn data-e="${i}" aria-label="수정" title="수정">✎</button><button class=smallbtn data-x="${i}" aria-label="삭제" title="삭제">×</button></div>`)});main.querySelectorAll("[data-r]").forEach(el=>el.onchange=()=>{let was=counts(k)[0]===counts(k)[1]&&counts(k)[1]>0;d.routineDone[el.dataset.r]=el.checked;tone(el.checked?760:470,.11,.28);touchDay(k);maybeSuccess(k,was);renderDetail(k)});main.querySelectorAll("[data-t]").forEach(el=>el.onchange=()=>{let was=counts(k)[0]===counts(k)[1]&&counts(k)[1]>0;d.tasks[+el.dataset.t].done=el.checked;tone(el.checked?760:470,.11,.28);touchDay(k);maybeSuccess(k,was);renderDetail(k)});main.querySelectorAll("[data-e]").forEach(el=>el.onclick=()=>{let i=+el.dataset.e;(async()=>{let v=await askInput("할 일 수정",d.tasks[i].t,(next,v)=>{next.days[k].tasks[i].t=v.trim();next.recent[k]=Date.now()});if(v?.trim()){tone();renderDetail(k)}})()});main.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{d.tasks.splice(+el.dataset.x,1);tone(380,.08,.2);touchDay(k);renderDetail(k)});$("#editDate").onclick=async()=>{let nk=await askDate("날짜 수정",k,(next,nk)=>{if(nk===k)return;if(next.days[nk]){alert("이미 계획이 있는 날짜입니다. 다른 날짜를 선택해 주세요.");return false}next.days[nk]=next.days[k];delete next.days[k];if(next.recent[k]){next.recent[nk]=next.recent[k];delete next.recent[k]}});if(!nk||nk===k)return;tone();renderDetail(nk)};$("#deleteDay").onclick=()=>{if(confirm(k+" 날짜의 계획 전체를 삭제할까요?")){delete data.days[k];delete data.recent[k];save();tone(380,.08,.2);renderHome()}};$("#add").onclick=()=>{(async()=>{let v=await askInput("오늘 할 일 추가","",(next,v)=>{next.days[k].tasks.push({t:v.trim(),done:false,carry:true});next.recent[k]=Date.now()});if(v?.trim()){tone();renderDetail(k)}})()};enableDaySwipe(k);const currentScreen=main.querySelector(".screen");currentScreen.dataset.planDay=k;currentScreen.scrollTop=previousScroll}
+function renderDetail(k){const previousScreen=main.querySelector(".screen[data-plan-day]");const previousScroll=previousScreen?.dataset.planDay===k?previousScreen.scrollTop:0;guardEditScreen("day");$("#appTitle").className="";$("#appTitle").textContent="오늘은 이렇게,";let d=dayData(k),r=activeR(),[done,total]=counts(k);main.innerHTML=`<div class=screen><button class=back id=back>← 저장하고 돌아가기</button><div class=dateRow style="padding:4px 0 8px"><b>${k}</b><div class=dateTools><span class=progress>${done}/${total} 완료</span><button class=dateDelete id=editDate aria-label="날짜 수정" title="날짜 수정">✎</button><button class=dateDelete id=deleteDay aria-label="이 날짜 기록 전체 삭제" title="이 날짜 기록 전체 삭제">⌫</button></div></div>${routineClock(k,d,r)}<div class=section><div class=sectitle><span>고정 루틴</span><span class=progress>${r.filter(x=>d.routineDone[x.id]).length}/${r.length}</span></div><div id=rs></div></div><div class=section><div class=sectitle><span>오늘만 할 일</span><span class=progress>${d.tasks.filter(x=>x.done).length}/${d.tasks.length}</span></div><div id=ts></div><button class=add id=add>+ 할 일 추가</button></div></div>`;if($("#clockFold"))$("#clockFold").onclick=()=>{clockFold[k]=!clockFold[k];renderDetail(k)};main.querySelectorAll("[data-shift]").forEach(el=>el.onclick=async()=>{if(modalBusy||rolloverBusy)return;const buttons=main.querySelectorAll("[data-shift]");buttons.forEach(b=>b.disabled=true);d.shift=Number(el.dataset.shift);save();try{if(await flushSave()){if(main.querySelector(".screen")?.dataset.planDay===k)renderDetail(k)}}finally{buttons.forEach(b=>b.disabled=false)}});$("#back").onclick=()=>saveAndReturn($("#back"));r.forEach(x=>{$("#rs").insertAdjacentHTML("beforeend",`<label class="task ${d.routineDone[x.id]?"done":""}"><input type=checkbox data-r="${x.id}" ${d.routineDone[x.id]?"checked":""}><span class=txt>${x.t}</span></label>`)});d.tasks.forEach((x,i)=>{$("#ts").insertAdjacentHTML("beforeend",`<div class="task ${x.done?"done":""}"><input type=checkbox data-t="${i}" ${x.done?"checked":""}><span class=txt data-repeat="${i}" tabindex="0" title="길게 눌러 기간 반복 설정">${escapeTaskText(x.t)}${repeatMarkup(x)}</span><button class=smallbtn data-e="${i}" aria-label="수정" title="수정">✎</button><button class=smallbtn data-x="${i}" aria-label="삭제" title="삭제">×</button></div>`)});main.querySelectorAll("[data-repeat]").forEach(el=>bindRepeatPress(el,k,+el.dataset.repeat));main.querySelectorAll("[data-r]").forEach(el=>el.onchange=()=>{let was=counts(k)[0]===counts(k)[1]&&counts(k)[1]>0;d.routineDone[el.dataset.r]=el.checked;tone(el.checked?760:470,.11,.28);touchDay(k);maybeSuccess(k,was);renderDetail(k)});main.querySelectorAll("[data-t]").forEach(el=>el.onchange=()=>{let was=counts(k)[0]===counts(k)[1]&&counts(k)[1]>0;d.tasks[+el.dataset.t].done=el.checked;tone(el.checked?760:470,.11,.28);touchDay(k);maybeSuccess(k,was);renderDetail(k)});main.querySelectorAll("[data-e]").forEach(el=>el.onclick=()=>{let i=+el.dataset.e;(async()=>{let v=await askInput("할 일 수정",d.tasks[i].t,(next,v)=>{next.days[k].tasks[i].t=v.trim();next.recent[k]=Date.now()});if(v?.trim()){tone();renderDetail(k)}})()});main.querySelectorAll("[data-x]").forEach(el=>el.onclick=()=>{d.tasks.splice(+el.dataset.x,1);tone(380,.08,.2);touchDay(k);renderDetail(k)});$("#editDate").onclick=async()=>{let nk=await askDate("날짜 수정",k,(next,nk)=>{if(nk===k)return;if(next.days[nk]){alert("이미 계획이 있는 날짜입니다. 다른 날짜를 선택해 주세요.");return false}const oldDay=next.days[k],periodTasks=oldDay.tasks.filter(t=>t.repeatId);if(periodTasks.length&&!confirm("기간 반복 할 일은 원래 날짜에 남겨 두고 나머지 계획만 옮길까요?"))return false;next.days[nk]={...oldDay,tasks:oldDay.tasks.filter(t=>!t.repeatId)};if(periodTasks.length){next.days[k]={routineDone:{},tasks:periodTasks};next.recent[k]=Date.now()}else delete next.days[k];if(next.recent[k]){next.recent[nk]=next.recent[k];if(!periodTasks.length)delete next.recent[k]}applyPeriodRepeats(next,key(new Date()))});if(!nk||nk===k)return;tone();renderDetail(nk)};$("#deleteDay").onclick=()=>{if(confirm(k+" 날짜의 계획 전체를 삭제할까요?")){delete data.days[k];delete data.recent[k];save();tone(380,.08,.2);renderHome()}};$("#add").onclick=()=>{(async()=>{let v=await askInput("오늘 할 일 추가","",(next,v)=>{next.days[k].tasks.push({t:v.trim(),done:false,carry:true});next.recent[k]=Date.now()});if(v?.trim()){tone();renderDetail(k)}})()};enableDaySwipe(k);const currentScreen=main.querySelector(".screen");currentScreen.dataset.planDay=k;currentScreen.scrollTop=previousScroll}
 function renderManage(){guardEditScreen("manage");$("#appTitle").className="homeQuote";$("#appTitle").textContent="“나는 계획이 다 있구나.”";main.innerHTML=`<div class=screen><button class=back id=back>← 저장하고 돌아가기</button><h2 style="font-size:19px">고정 루틴 관리</h2><div class=sub>켜 둔 항목은 새로운 날짜의 하루 계획 상단에 표시됩니다.</div><div class=section id=mr></div><button class=add id=addR>+ 새 고정 루틴 추가하기</button></div>`;$("#back").onclick=()=>saveAndReturn($("#back"));data.routines.forEach((x,i)=>{$("#mr").insertAdjacentHTML("beforeend",`<div class=manageRow><span class=drag>☰</span><input class=toggle type=checkbox data-on="${i}" ${x.on?"checked":""}><span class=txt>${x.t}</span><button class=smallbtn data-up="${i}">↑</button><button class=smallbtn data-down="${i}">↓</button><button class=smallbtn data-re="${i}">✎</button><button class=smallbtn data-rx="${i}">×</button></div>`)});main.querySelectorAll("[data-on]").forEach(e=>e.onchange=()=>{data.routines[+e.dataset.on].on=e.checked;tone(e.checked?760:470,.11,.28);save();renderManage()});main.querySelectorAll("[data-re]").forEach(e=>e.onclick=()=>{let i=+e.dataset.re;(async()=>{let v=await askInput("고정 루틴 수정",data.routines[i].t,(next,v)=>{next.routines[i].t=v.trim()});if(v?.trim()){tone();renderManage()}})()});main.querySelectorAll("[data-rx]").forEach(e=>e.onclick=()=>{data.routines.splice(+e.dataset.rx,1);tone(380,.08,.2);save();renderManage()});main.querySelectorAll("[data-up]").forEach(e=>e.onclick=()=>move(+e.dataset.up,-1));main.querySelectorAll("[data-down]").forEach(e=>e.onclick=()=>move(+e.dataset.down,1));$("#addR").onclick=()=>{(async()=>{let v=await askInput("새 고정 루틴","",(next,v)=>{next.routines.push({id:"r"+Date.now(),t:v.trim(),on:true})});if(v?.trim()){tone();renderManage()}})()}}
 function move(i,n){let j=i+n;if(j<0||j>=data.routines.length)return;[data.routines[i],data.routines[j]]=[data.routines[j],data.routines[i]];tone(560,.07,.18);save();renderManage()}
 function renderHistory(){$("#appTitle").className="homeQuote";$("#appTitle").textContent="“나는 계획이 다 있구나.”";todayTab.classList.remove("on");historyTab.classList.add("on");let keys=Object.keys(data.days).sort().reverse();main.innerHTML=`<div class=screen><h2 style="font-size:19px;margin-top:6px">지난 기록</h2><div class=historyGrid id=hg></div></div>`;if(!keys.length)$("#hg").innerHTML='<div class=sub>아직 기록이 없어요.</div>';keys.forEach(k=>{let [a,t]=counts(k),e=document.createElement("div");e.className="hist";e.innerHTML=`<b>${k.slice(5).replace("-","월 ")}일</b><div class=ratio>${a}<span class=sub> / ${t}</span></div><div class=bar><i style="width:${t?a/t*100:0}%"></i></div>`;e.onclick=()=>renderDetail(k);$("#hg").append(e)});setMonth()}
